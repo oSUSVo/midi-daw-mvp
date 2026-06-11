@@ -1,0 +1,38 @@
+{
+  "name": "mini-midi-daw",
+  "version": "0.1.0",
+  "description": "A small installable MIDI composition app for Windows.",
+  "author": "Mini MIDI DAW",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check main.js && node --check preload.js && node --check app.js",
+    "pack": "set CSC_IDENTITY_AUTO_DISCOVERY=false&& electron-builder --dir",
+    "dist": "set CSC_IDENTITY_AUTO_DISCOVERY=false&& electron-builder"
+  },
+  "build": {
+    "appId": "com.example.minimididaw",
+    "productName": "Mini MIDI DAW",
+    "files": [
+      "app.js",
+      "index.html",
+      "main.js",
+      "preload.js",
+      "styles.css",
+      "soundfonts/**/*",
+      "README.md"
+    ],
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  }
+}

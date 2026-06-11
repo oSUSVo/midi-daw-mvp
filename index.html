@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mini MIDI DAW</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="brand">
+          <h1>Mini MIDI DAW</h1>
+          <p>A serverless desktop MIDI composition app MVP.</p>
+        </div>
+        <div class="transport" aria-label="Playback controls">
+          <button id="playButton" class="primary" type="button" title="Play" aria-label="Play">Play</button>
+          <button id="stopButton" type="button" title="Stop" aria-label="Stop">Stop</button>
+          <button id="clearButton" type="button" title="Clear active track" aria-label="Clear active track">Clear</button>
+          <button id="saveButton" type="button" title="Save project" aria-label="Save project">Save</button>
+          <button id="openButton" type="button" title="Open project" aria-label="Open project">Open</button>
+          <button id="exportButton" type="button" title="Export MIDI file" aria-label="Export MIDI file">MID</button>
+        </div>
+      </header>
+
+      <section class="controls" aria-label="Project settings">
+        <label>
+          Tempo
+          <input id="tempoInput" type="number" min="50" max="220" step="1" value="110" />
+        </label>
+        <label>
+          Pattern length
+          <input id="lengthInput" type="number" min="4" max="512" step="1" value="16" />
+        </label>
+        <label>
+          Note length
+          <select id="gateSelect">
+            <option value="0.75">Short</option>
+            <option value="0.95" selected>Normal</option>
+            <option value="1.4">Long</option>
+          </select>
+        </label>
+        <label>
+          Volume
+          <input id="volumeInput" type="range" min="0" max="100" value="72" />
+        </label>
+      </section>
+
+      <section class="workspace">
+        <aside class="tracks" aria-label="Tracks">
+          <div class="tracksTitle">
+            <h2>Tracks</h2>
+            <button id="addTrackButton" type="button" title="Add track" aria-label="Add track">+</button>
+          </div>
+          <div class="trackListViewport">
+            <div id="trackList"></div>
+          </div>
+        </aside>
+
+        <section class="editor" aria-label="Piano roll editor">
+          <div class="timelineRow">
+            <div class="noteCorner">Pitch</div>
+            <div class="timelineViewport" id="timelineViewport">
+              <div class="timeline" id="timeline"></div>
+            </div>
+          </div>
+          <div class="rollWrap">
+            <div class="noteLabelsViewport" id="noteLabelsViewport">
+              <div class="noteLabels" id="noteLabels"></div>
+            </div>
+            <div class="pianoRollViewport" id="pianoRollViewport">
+              <div class="pianoRoll" id="pianoRoll" role="grid" aria-label="Piano roll"></div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <footer class="statusbar">
+        <span id="statusText">Click cells to place notes.</span>
+        <span id="engineText">Built-in WebAudio synth</span>
+      </footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
